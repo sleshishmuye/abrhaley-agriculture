@@ -1,0 +1,118 @@
+"use server"
+
+export type ProductInput = {
+  name: string
+  nameAm?: string
+  category: string
+  shortDescription?: string
+  description?: string
+  imageUrl?: string
+  unit?: string
+  isExport?: boolean
+  featured?: boolean
+  sortOrder?: number
+}
+
+export type Product = {
+  id: number
+  name: string
+  nameAm: string | null
+  slug: string
+  category: string
+  shortDescription: string | null
+  description: string | null
+  imageUrl: string | null
+  unit: string | null
+  isExport: boolean
+  featured: boolean
+  sortOrder: number
+  userId: string
+  createdAt: Date
+  updatedAt: Date
+}
+
+const fallbackProducts: Product[] = [
+  {
+    id: 1,
+    name: "Sesame",
+    nameAm: "ሴሳም",
+    slug: "sesame",
+    category: "Oilseeds",
+    shortDescription: "Premium Ethiopian sesame for food and export markets.",
+    description:
+      "High-quality sesame grown in Ethiopia with strong export demand and traceable sourcing.",
+    imageUrl: null,
+    unit: "MT",
+    isExport: true,
+    featured: true,
+    sortOrder: 1,
+    userId: "demo",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: 2,
+    name: "Cotton",
+    nameAm: "ኮትተን",
+    slug: "cotton",
+    category: "Fibers",
+    shortDescription: "Reliable cotton supply for domestic and global buyers.",
+    description:
+      "Well-managed cotton production with strong fiber quality and dependable volume.",
+    imageUrl: null,
+    unit: "MT",
+    isExport: true,
+    featured: true,
+    sortOrder: 2,
+    userId: "demo",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    id: 3,
+    name: "Pulses",
+    nameAm: "ምግብ ነገር",
+    slug: "pulses",
+    category: "Grains",
+    shortDescription: "Nutritious pulses supporting food security and trade.",
+    description:
+      "A diverse range of pulses grown with quality standards suited for both local and export channels.",
+    imageUrl: null,
+    unit: "MT",
+    isExport: false,
+    featured: true,
+    sortOrder: 3,
+    userId: "demo",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+]
+
+// Public read — used by the marketing site.
+export async function getProducts() {
+  return fallbackProducts
+}
+
+export async function getProductBySlug(slug: string) {
+  return fallbackProducts.find((product) => product.slug === slug) ?? null
+}
+
+function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+}
+
+export async function createProduct(_input: ProductInput) {
+  return null
+}
+
+export async function updateProduct(_id: number, _input: ProductInput) {
+  return null
+}
+
+export async function deleteProduct(_id: number) {
+  return null
+}
