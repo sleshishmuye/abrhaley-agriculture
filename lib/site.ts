@@ -13,8 +13,8 @@ export const siteConfig = {
 }
 
 export const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/products", label: "Products" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "Home", key: "home" },
+  { href: "/about", label: "About", key: "about" },
+  { href: "/products", label: "Products", key: "products" },
+  { href: "/contact", label: "Contact", key: "contact" },
 ]

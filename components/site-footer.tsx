@@ -1,8 +1,16 @@
+"use client"
+
 import Link from "next/link"
+import { useParams } from "next/navigation"
 import { Sprout, MapPin, Mail, Phone } from "lucide-react"
 import { navLinks, siteConfig } from "@/lib/site"
+import { getLocale, localizePath, translations } from "@/lib/i18n"
 
 export function SiteFooter() {
+  const params = useParams()
+  const locale = getLocale(params.locale)
+  const t = translations[locale]
+
   return (
     <footer className="bg-sidebar text-sidebar-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-4 md:px-6">
@@ -23,16 +31,16 @@ export function SiteFooter() {
 
         <div>
           <h3 className="font-serif text-sm font-semibold uppercase tracking-wide text-sidebar-foreground/90">
-            Explore
+            {t.footer.explore}
           </h3>
           <ul className="mt-4 flex flex-col gap-2">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
-                  href={link.href}
+                  href={localizePath(locale, link.href)}
                   className="text-sm text-sidebar-foreground/75 transition-colors hover:text-sidebar-primary"
                 >
-                  {link.label}
+                  {t.nav[link.key]}
                 </Link>
               </li>
             ))}
@@ -41,7 +49,7 @@ export function SiteFooter() {
 
         <div>
           <h3 className="font-serif text-sm font-semibold uppercase tracking-wide text-sidebar-foreground/90">
-            Contact
+            {t.footer.contact}
           </h3>
           <ul className="mt-4 flex flex-col gap-3 text-sm text-sidebar-foreground/75">
             <li className="flex items-start gap-2">
@@ -69,8 +77,8 @@ export function SiteFooter() {
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <Link href="/admin" className="hover:text-sidebar-primary">
-            Admin
+          <Link href={localizePath(locale, "/admin")} className="hover:text-sidebar-primary">
+            {t.footer.admin}
           </Link>
         </div>
       </div>

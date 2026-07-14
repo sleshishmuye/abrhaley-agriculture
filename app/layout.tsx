@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Poppins } from 'next/font/google'
+import { getLocale } from '@/lib/i18n'
 import './globals.css'
 
 const inter = Inter({
@@ -41,11 +42,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode
+  params: { locale?: string }
 }>) {
+  const locale = getLocale(params?.locale)
+  const lang = locale === 'am' ? 'am' : locale === 'ti' ? 'ti' : 'en'
+
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable} bg-background`}>
+    <html lang={lang} className={`${inter.variable} ${poppins.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
