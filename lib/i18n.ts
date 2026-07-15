@@ -1,16 +1,18 @@
-export type Locale = "en" | "am" | "ti"
+export type Locale = "en" | "am"
 
-export const locales: Locale[] = ["en", "am", "ti"]
+export const locales: Locale[] = ["en", "am"]
 
 export const localeNames: Record<Locale, string> = {
   en: "EN",
   am: "አማ",
-  ti: "ትግ",
 }
 
-export const getLocale = (locale?: string): Locale => {
+export const getLocale = (locale?: string | string[]): Locale => {
+  if (Array.isArray(locale)) {
+    locale = locale[0]
+  }
+
   if (locale === "am") return "am"
-  if (locale === "ti") return "ti"
   return "en"
 }
 
@@ -61,6 +63,39 @@ export const translations = {
       featuredTitle: "Featured products",
       featuredSubtitle: "Our crops",
       featuredCta: "View all products",
+      newsHeading: "News & updates",
+      newsSubtitle: "Latest developments from our farms, exports, and community programs.",
+      newsItems: [
+        {
+          title: "New sesame export agreement",
+          description: "Expanded shipping routes now connect our sesame to markets in Europe and the Middle East.",
+          imageUrl: "/images/hero-farm.png",
+        },
+        {
+          title: "Sustainable farming recognition",
+          description: "Our production practices were honored for responsible water and soil management.",
+          imageUrl: "/images/farmers-field.png",
+        },
+        {
+          title: "Community training launch",
+          description: "Local farmers began a new training program for higher crop yield and quality.",
+          imageUrl: "/images/maize.png",
+        },
+      ],
+      certificationsHeading: "Certifications",
+      certificationsIntro: "Verified quality standards that support our export and local market reputation.",
+      certifications: [
+        {
+          title: "Global GAP",
+          description: "Certified sustainable agriculture and farm safety practices.",
+          imageUrl: "/images/farmers-field.png",
+        },
+        {
+          title: "ISO 22000",
+          description: "Food safety management that protects customers and consumers.",
+          imageUrl: "/images/hero-farm.png",
+        },
+      ],
       ctaHeading: "Partner with us for reliable, quality Ethiopian crops",
       ctaText:
         "Whether you are a domestic buyer or an international importer, our team is ready to discuss volumes, quality, and delivery.",
@@ -79,6 +114,11 @@ export const translations = {
         "By investing in modern irrigation, mechanization, and skilled local teams, we produce consistent, high-quality harvests of sesame, cotton, pulses, and grains — supplying both Ethiopian markets and international buyers.",
       storyText3:
         "Our growth is measured not only in tonnage, but in the livelihoods we support and the food security we help build for our nation.",
+      ownerLabel: "Owner",
+      ownerName: "Abrhaley Yideg",
+      ownerTitle: "Founder & Owner, Abrhaley Yideg Agricultural Development",
+      ownerQuote:
+        "Leading the company with a focus on sustainable agriculture, community impact, and trusted export quality.",
       missionTitle: "Our mission",
       missionText:
         "To produce high-quality agricultural products through sustainable farming, creating employment, advancing food security, and generating foreign exchange for Ethiopia through exports.",
@@ -125,6 +165,15 @@ export const translations = {
     footer: {
       explore: "Explore",
       contact: "Contact",
+      social: "Social media",
+      youtubeTitle: "YouTube",
+      youtubeDesc: "Showcase farming development videos and visual crop updates.",
+      tiktokTitle: "TikTok",
+      tiktokDesc: "Share short agriculture activity clips with the community.",
+      facebookTitle: "Facebook",
+      facebookDesc: "Promote news and products with timely social updates.",
+      whatsappTitle: "WhatsApp",
+      whatsappDesc: "Let customers message company representatives directly.",
       admin: "Admin",
     },
   },
@@ -169,6 +218,39 @@ export const translations = {
       featuredTitle: "የተመረጡ ምርቶች",
       featuredSubtitle: "ምርቶቻችን",
       featuredCta: "ሁሉንም ምርቶች ይመልከቱ",
+      newsHeading: "ዜና እና አዳዲስ ሁኔታዎች",
+      newsSubtitle: "ከእኛ ርስት እና በምድር ውስጥ የሚካሄዱ የቅርብ ጊዜ እድገቶች።",
+      newsItems: [
+        {
+          title: "የሴሳም ዕቃ ላኪያ ስምምነት",
+          description: "የሴሳም ምርታችን እንዲወጣ ወደ አውሮፓ እና ወደ ደንበኞች ስርዓቶች ተስማሚ እንዲሆን ተስማምተናል።",
+          imageUrl: "/images/hero-farm.png",
+        },
+        {
+          title: "የተጠገነ ግብርና ሽልማት",
+          description: "በውሃ እና በመሬት እንካቶ ለማስተዳደር መረጃ የተረጋገጠ የግብርና ልምድ አገኘን።",
+          imageUrl: "/images/farmers-field.png",
+        },
+        {
+          title: "የማህበረሰብ ስልጠና መስመር ተከፈተ",
+          description: "አካባቢ ተከታዮች ለከብት እና ለምርት እድገት የብስራት ስልጠና ጀመሩ።",
+          imageUrl: "/images/maize.png",
+        },
+      ],
+      certificationsHeading: "ማረጋገጫዎች",
+      certificationsIntro: "የጥራትና የተጠቃሚ ፍትሕ የሚያሳይ የምርት ደረጃዎች።",
+      certifications: [
+        {
+          title: "Global GAP",
+          description: "የተከታዩ የተከታታይ ግብርና ደረጃ ፈቃድ።",
+          imageUrl: "/images/farmers-field.png",
+        },
+        {
+          title: "ISO 22000",
+          description: "የመጀመሪያ ደረጃ የምግብ ደህንነት እና እርሻ እንቅስቃሴዎች።",
+          imageUrl: "/images/hero-farm.png",
+        },
+      ],
       ctaHeading: "ከእኛ ጋር ለታማኝ የኢትዮጵያ ምርቶች ጋር ተባበሩ",
       ctaText:
         "የገዢ ወይም ዓለም አቀፍ የላኪያ ደንበኛ ከሆኑ ፣ ቡድናችን ስለ ብዛት፣ ጥራት እና እንዲደርስ ልክ ለማወያየት ዝግጁ ነው።",
@@ -232,115 +314,16 @@ export const translations = {
     footer: {
       explore: "ይመልከቱ",
       contact: "እውቂያ",
+      social: "የማህበራዊ ሚዲያ",
+      youtubeTitle: "YouTube",
+      youtubeDesc: "የእርሻ ልማቱን ተንቀሳቃሽ ምስሎች ለማሳየት።",
+      tiktokTitle: "TikTok",
+      tiktokDesc: "አጫጭር የግብርና እንቅስቃሴዎችን ለህብረተሰቡ ለማጋራት።",
+      facebookTitle: "Facebook",
+      facebookDesc: "ወቅታዊ መረጃዎችን እና ምርቶችን ለማስተዋወቅ።",
+      whatsappTitle: "WhatsApp",
+      whatsappDesc: "ደንበኞች በቀጥታ ከድርጅቱ የስራ ኃላፊዎች ጋር ፈጣን ውይይት እንዲያደርጉ።",
       admin: "አስተዳደር",
-    },
-  },
-  ti: {
-    nav: {
-      home: "መእኛ",
-      about: "ንስኻ።",
-      products: "ምርታት",
-      contact: "ናይ ግንኙነት",
-    },
-    home: {
-      title: "መእኛ",
-      pill: "የኢትዮጵያ ኣቕሓጽታ ልምዓት",
-      heading: "ንኢትዮጵያን ንሓርነት ዘለኣለም ሓርነት ናይ ምትክፍን እንጽባሕ",
-      description:
-        "አብርሃለይ ይደግ ምርታት ዝተመርሑ ሲደስታ፣ ኮትተን፣ ፑልስ እና ዘርብ በሒምራ እና ገርጋላ ዝኸተኑ ሃገራዊ ቦታታት ላዕለዋ።",
-      productsCta: "ምርታታትና ተመልከት",
-      aboutCta: "ንስኻ።",
-      stats: [
-        "ስራሕ ዝፈጥሩ",
-        "ሓርነታት ኣምር",
-        "ገበያታት ወይ ላክን",
-        "ብትዕቢት እንታይን",
-      ],
-      whoWeAre: "ዘመናዊ ኣቕሓጽታ ኣብ ምድሪ ኢትዮጵያ",
-      whoWeAreText:
-        "ካብ ብቍጽቋም ሓርነት ዝተጀመረ ንግድ ንብረት ጻዕነት ኣብርሃለይ ይደግ ዓለምን መሳርሕን ሓገዝን ትርፍ ዝልቀቕ።",
-      valueCards: [
-        {
-          title: "ብርቱ ጥራይ",
-          text: "ዓለም ርእይቶ ዝተኣቦይ ምርታት።",
-        },
-        {
-          title: "ማህበር ኣንቀጽ",
-          text: "ሺዎች ኣገልግሎታት እዩ ዘለዎ ብሰራሕተኛታት።",
-        },
-        {
-          title: "ኣዋጅ ናይ እቶም",
-          text: "ብብርታ ዝተረኸተ ንግዲ ኣገልግሎት ምሕዳር።",
-        },
-      ],
-      featuredTitle: "ዝተመረጹ ምርታት",
-      featuredSubtitle: "ምርታታትና",
-      featuredCta: "ኩሉ ምርታት ተመልከት",
-      ctaHeading: "ክንተዋደድ ንምስ ኣብ ኢትዮጵያ ምርታት ክንገንዘቡ",
-      ctaText:
-        "ከም ተወሳኺ ገዲፍ ወይ ኣለም ላይ ተዓቂ ከሎም ፣ ቡድናና ምስ ገንዘብ፣ ጥራይን ንምኽንያት ዝተቀጥሎ ዝተደረገ እዩ።",
-      ctaButton: "ቡድናና ይደንጉ",
-    },
-    about: {
-      title: "ንስኻ።",
-      pageLabel: "ንስኻ።",
-      heading: "ፊትና ሓርነት ኢትዮጵያ",
-      summary:
-        "አብርሃለይ ይደግ ዝገበየ ግብርና ስራሕ ን2006 ዓ.ም. ዝተቐመጸ መንግስቲ ሓርነት እዩ።",
-      storyHeading: "ታሪኻ ንንታ",
-      storyText1:
-        "ከጀምርና ነቲ ዘነበረ ሓርነት ዜለዓት እዩ ፣ ዝተነገረ ብሙሉ ግልጋሎት ሲማን ብርትዕ ክንደው ዝርከብ።",
-      storyText2:
-        "ንምትክፍን ናይ ዘገና ስራሕ ኣብ ግንባር ምስ ሓርነት ዘለው ቡድን ይሰርሕ።",
-      storyText3:
-        "እዩ ንምስጢር ፍቕሪ ምንጭ ንሓርነትና ዘላፍ።",
-      missionTitle: "ሓላፍነትና",
-      missionText:
-        "ናይ ምርታት ብረኻን ሕጋዊ ኣቓዓትን ብምግባር ንምምሕዳር ፣ ስራሕ እንስራሕ ንምንቕሳብ፣ ምግቢ ደህንነት ንማሕከርን ምምሕዳር ኣለና።",
-      visionTitle: "ራሕይና",
-      visionText:
-        "ንምዕባለ ኣፍሪቃ ምድሪ ኣብ ሓርነት፣ ታማኝነትን ማህበራዊ ኣቕሓጽታን ንምውዓት እዩ ዝሓለፈ።",
-      valuesHeading: "ኣቕሓጽታታትና",
-      valuesIntro:
-        "ናይ ምግባርና ዝተዋሐድ እታ ምሁራዊ ፍሉይነት ነይሩ።",
-      productsHeading: "ኣብ ወዲ እንሰርሕ",
-      headOffice: "ዋና ቢሮ",
-      farmsHeading: "ኣቦኻር",
-      ctaHeading: "ነዛ ጋር ምስ ምህዳር ክትኽንእኑ ምስታእን",
-      ctaButton: "ንምውዓት ይእሉ",
-    },
-    products: {
-      title: "ምርታት",
-      summary:
-        "ምርታትና ናብ ሕጂ ናይ ሓርነት ገበያ፣ ገርጋላን ሁምራን ዝገበረ እዩ።",
-      empty: "ምርታት ንምትኽፍ ይሕልፋ።",
-      itemsSuffix: (count: number) => `${count} ${count === 1 ? "ምርት" : "ምርታት"}`,
-    },
-    contact: {
-      title: "ናይ ግንኙነት",
-      pageLabel: "ናይ ግንኙነት",
-      heading: "ንዕድልኻ ዝተመርተ ኣገልግሎት እንድኽንስርሕ።",
-      description:
-        "ንጥያቄ ንምርጥ፣ ምርታት ምውዓት፣ ግንኙነት ሓሳብ ወይ ኣጠቃላይ ጥያቄ ንምስግና፣ ቡድናና ዝተሓገዘ ስለምንሰርሕ ንኽርኣይ ዝኾነ ዝተኻእለ ነው።",
-      headOffice: "ዋና ቢሮ",
-      email: "ኢሜይል",
-      phone: "ስልኪ",
-      message: "መልእኽቲ",
-      sendMessageTitle: "መልእኽቲ ይልኩ",
-      sendMessageIntro:
-        "ጥያቄኻትካ ንብዙሕ ሓርነት ቡድን ንኽንድልይ እንተደሊኻ።",
-      nameLabel: "ስም",
-      emailLabel: "ኢሜይል",
-      companyLabel: "ገንዘብ / ድርጅት",
-      messageLabel: "መልእኽቲ",
-      privacy:
-        "ናብን ዝከተልና ዝገብረሉ ነገራት እንረኽብ እንደምንቀርብ ናብን ኡምሲ እዩ።",
-      submit: "ጥያቄ ይልኩ",
-    },
-    footer: {
-      explore: "ኽንዲሉ",
-      contact: "ናይ ግንኙነት",
-      admin: "ኣስተዳደር",
     },
   },
 }

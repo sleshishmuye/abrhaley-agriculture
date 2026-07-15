@@ -16,7 +16,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const t = translations[locale]
 
-  const currentPage = pathname?.replace(/^\/(en|am|ti)/, "") || "/"
+  const currentPage = pathname?.replace(/^\/(en|am)/, "") || "/"
   const languageHref = (targetLocale: string) =>
     targetLocale === "en"
       ? currentPage

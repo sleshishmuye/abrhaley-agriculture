@@ -48,7 +48,7 @@ export default function RootLayout({
   params: { locale?: string }
 }>) {
   const locale = getLocale(params?.locale)
-  const lang = locale === 'am' ? 'am' : locale === 'ti' ? 'ti' : 'en'
+  const lang = locale === 'am' ? 'am' : 'en'
 
   return (
     <html lang={lang} className={`${inter.variable} ${poppins.variable} bg-background`}>

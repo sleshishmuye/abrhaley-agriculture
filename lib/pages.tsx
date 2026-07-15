@@ -18,7 +18,6 @@ import {
   Users,
   Wheat,
   ShieldCheck,
-  Truck,
   MessageSquare,
   Globe2,
   Mail,
@@ -160,6 +159,58 @@ export async function renderHomePage(locale: Locale) {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-20 md:px-6">
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="rounded-3xl border border-border bg-card p-8 shadow-sm">
+            <span className="text-sm font-semibold uppercase tracking-wide text-primary">{t.newsHeading}</span>
+            <h2 className="mt-3 font-serif text-3xl font-bold text-foreground md:text-4xl">{t.newsHeading}</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.newsSubtitle}</p>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              {t.newsItems.map((item) => (
+                <div key={item.title} className="overflow-hidden rounded-3xl border border-border bg-secondary/10 shadow-sm">
+                  <div className="relative h-48 w-full">
+                    <Image
+                      src={item.imageUrl ?? "/images/hero-farm.png"}
+                      alt={item.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-semibold text-foreground">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-border bg-card p-8 shadow-sm">
+            <span className="text-sm font-semibold uppercase tracking-wide text-primary">{t.certificationsHeading}</span>
+            <h2 className="mt-3 font-serif text-3xl font-bold text-foreground md:text-4xl">{t.certificationsHeading}</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.certificationsIntro}</p>
+            <div className="mt-8 grid gap-6">
+              {t.certifications.map((cert) => (
+                <div key={cert.title} className="overflow-hidden rounded-3xl border border-border bg-secondary/10 shadow-sm">
+                  <div className="relative h-40 w-full">
+                    <Image
+                      src={cert.imageUrl ?? "/images/farmers-field.png"}
+                      alt={cert.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-semibold text-foreground">{cert.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{cert.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-20 md:px-6">
         <div className="flex flex-col items-center gap-6 rounded-2xl bg-primary px-6 py-14 text-center text-primary-foreground">
           <h2 className="max-w-2xl font-serif text-3xl font-bold text-balance md:text-4xl">{t.ctaHeading}</h2>
           <p className="max-w-xl text-primary-foreground/85">{t.ctaText}</p>
@@ -209,6 +260,26 @@ export function renderAboutPage(locale: Locale) {
               <p>{t.storyText2}</p>
               <p>{t.storyText3}</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-20 md:px-6">
+        <div className="grid gap-10 lg:grid-cols-[0.95fr_0.85fr] items-center">
+          <div className="rounded-3xl border border-border bg-card p-8 shadow-sm">
+            <span className="text-sm font-semibold uppercase tracking-wide text-primary">{t.ownerLabel}</span>
+            <h2 className="mt-3 font-serif text-3xl font-bold text-foreground">{t.ownerName}</h2>
+            <p className="mt-2 text-sm font-medium text-muted-foreground">{t.ownerTitle}</p>
+            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{t.ownerQuote}</p>
+          </div>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border bg-card">
+            <Image
+              src="/images/hero-farm.png"
+              alt={t.ownerName}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>
@@ -310,12 +381,18 @@ export async function renderProductsPage(locale: Locale) {
               const items = products.filter((p) => p.category === category)
               return (
                 <div key={category}>
-                  <div className="mb-6 flex items-center gap-4">
-                    <h2 className="font-serif text-2xl font-bold text-foreground">{category}</h2>
-                    <span className="h-px flex-1 bg-border" />
-                    <span className="text-sm text-muted-foreground">{t.itemsSuffix(items.length)}</span>
+                  <div className="mb-6 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
+                    <div>
+                      <h2 className="font-serif text-2xl font-bold text-foreground">{category}</h2>
+                      <span className="mt-2 block text-sm text-muted-foreground sm:hidden">
+                        {t.itemsSuffix(items.length)}
+                      </span>
+                    </div>
+                    <span className="hidden text-sm text-muted-foreground sm:inline-flex">
+                      {t.itemsSuffix(items.length)}
+                    </span>
                   </div>
-                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-6 sm:grid-cols-2">
                     {items.map((product) => (
                       <ProductCard key={product.id} product={product} />
                     ))}
@@ -404,6 +481,16 @@ export function renderContactPage(locale: Locale) {
                 <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t.sendMessageTitle}</p>
                 <p className="text-sm text-muted-foreground">{t.sendMessageIntro}</p>
               </div>
+            </div>
+
+            <div className="mt-8 overflow-hidden rounded-3xl border border-border">
+              <iframe
+                title="Office location map"
+                src="https://www.google.com/maps?q=8.983066145939777,38.764880780524564&z=15&output=embed"
+                className="h-64 w-full border-0"
+                allowFullScreen
+                loading="lazy"
+              />
             </div>
 
             <form className="mt-8 space-y-6">

@@ -7,7 +7,6 @@ export function generateStaticParams() {
   return [
     { locale: "en" },
     { locale: "am" },
-    { locale: "ti" },
   ]
 }
 
