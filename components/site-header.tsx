@@ -1,9 +1,10 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname, useParams } from "next/navigation"
 import { useState } from "react"
-import { Menu, X, Sprout } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { navLinks, siteConfig } from "@/lib/site"
@@ -28,17 +29,14 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
         <Link href={localizePath(locale, "/")} className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <Sprout className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="font-serif text-sm font-bold text-foreground">
-              {siteConfig.shortName}
-            </span>
-            <span className="text-[11px] text-muted-foreground">
-              Agricultural Development
-            </span>
-          </span>
+          <Image
+            src="/logo-agri.png"
+            alt="Abrhaley Yideg Logo"
+            width={45}
+            height={45}
+            className="h-10 w-10"
+            priority
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
