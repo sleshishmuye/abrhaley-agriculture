@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <rect width="180" height="180" rx="32" fill="#f8f8f8" />
+  <rect x="16" y="16" width="148" height="148" rx="26" fill="#eef4e6" />
+  <circle cx="90" cy="90" r="58" fill="#2f5233" />
+  <text
+    x="90"
+    y="112"
+    text-anchor="middle"
+    font-family="Georgia, Times New Roman, serif"
+    font-size="82"
+    font-weight="700"
+    fill="#f8f8f8"
+  >
+    A
+  </text>
+  <path
+    d="M57 136C68 128 79 124 90 124C101 124 112 128 123 136"
+    fill="none"
+    stroke="#caa34a"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+</svg>

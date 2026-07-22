@@ -2,8 +2,9 @@ import type { Metadata } from "next"
 import { getLocale, translations } from "@/lib/i18n"
 import { renderHomePage } from "@/lib/pages"
 
-export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
-  const locale = getLocale(params.locale)
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: localeParam } = await params
+  const locale = getLocale(localeParam)
   const t = translations[locale].home
 
   return {
@@ -12,7 +13,8 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   }
 }
 
-export default async function LocalizedHomePage({ params }: { params: { locale: string } }) {
-  const locale = getLocale(params.locale)
+export default async function LocalizedHomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: localeParam } = await params
+  const locale = getLocale(localeParam)
   return renderHomePage(locale)
 }

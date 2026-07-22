@@ -1,17 +1,14 @@
 import type { Metadata } from "next"
-import { getLocale, translations } from "@/lib/i18n"
-import { SiteHeader } from "@/components/site-header"
-import { SiteFooter } from "@/components/site-footer"
+import { SiteShell } from "@/components/site-shell"
+import { getLocale, locales, translations } from "@/lib/i18n"
 
 export function generateStaticParams() {
-  return [
-    { locale: "en" },
-    { locale: "am" },
-  ]
+  return locales.map((locale) => ({ locale }))
 }
 
-export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
-  const locale = getLocale(params.locale)
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: localeParam } = await params
+  const locale = getLocale(localeParam)
   const t = translations[locale].home
 
   return {
@@ -20,12 +17,15 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   }
 }
 
-export default function LocaleLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex min-h-dvh flex-col">
-      <SiteHeader />
-      <main className="flex-1">{children}</main>
-      <SiteFooter />
-    </div>
-  )
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode
+  params: Promise<{ locale: string }>
+}) {
+  const { locale: localeParam } = await params
+  const locale = getLocale(localeParam)
+
+  return <SiteShell locale={locale}>{children}</SiteShell>
 }

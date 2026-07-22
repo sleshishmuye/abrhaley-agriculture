@@ -1,26 +1,4 @@
-export type Locale = "en" | "am"
-
-export const locales: Locale[] = ["en", "am"]
-
-export const localeNames: Record<Locale, string> = {
-  en: "EN",
-  am: "አማ",
-}
-
-export const getLocale = (locale?: string | string[]): Locale => {
-  if (Array.isArray(locale)) {
-    locale = locale[0]
-  }
-
-  if (locale === "am") return "am"
-  return "en"
-}
-
-export const localizePath = (locale: Locale, path: string) => {
-  if (locale === "en") return path
-  if (path === "/") return `/${locale}`
-  return `/${locale}${path}`
-}
+export * from "./i18n-config"
 
 export const translations = {
   en: {
@@ -31,6 +9,7 @@ export const translations = {
       contact: "Contact",
     },
     home: {
+      title: "Home",
       pill: "Ethiopian Agricultural Development",
       heading: "Cultivating growth for Ethiopia and the world",
       description:

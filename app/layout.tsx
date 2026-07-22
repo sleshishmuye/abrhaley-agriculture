@@ -26,11 +26,8 @@ export const metadata: Metadata = {
     'Abrhaley Yideg Agricultural Development PLC — an Ethiopian agribusiness cultivating sesame, cotton, pulses and grains across Humera and Gambela, creating jobs, strengthening food security, and exporting quality crops worldwide.',
   generator: 'v0.app',
   icons: {
-    icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
+    icon: '/icon1-tab.svg',
+    shortcut: '/icon1-tab.svg',
     apple: '/apple-icon.png',
   },
 }

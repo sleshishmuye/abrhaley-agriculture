@@ -2,41 +2,45 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { usePathname, useParams } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { navLinks, siteConfig } from "@/lib/site"
-import { getLocale, localeNames, translations, localizePath } from "@/lib/i18n"
+import { localeNames, locales, translations, localizePath, switchLocalePath } from "@/lib/i18n"
+import type { Locale } from "@/lib/i18n"
 
-export function SiteHeader() {
+export function SiteHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname()
-  const params = useParams()
-  const locale = getLocale(params.locale)
   const [open, setOpen] = useState(false)
   const t = translations[locale]
-
-  const currentPage = pathname?.replace(/^\/(en|am)/, "") || "/"
-  const languageHref = (targetLocale: string) =>
-    targetLocale === "en"
-      ? currentPage
-      : currentPage === "/"
-      ? `/${targetLocale}`
-      : `/${targetLocale}${currentPage}`
+  const languageHref = (targetLocale: Locale) => switchLocalePath(pathname, targetLocale)
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
-        <Link href={localizePath(locale, "/")} className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+      <div className="mx-auto flex min-h-20 max-w-6xl items-center justify-between gap-4 px-4 py-3 md:min-h-24 md:px-6">
+        <Link
+          href={localizePath(locale, "/")}
+          className="flex items-center gap-3 sm:gap-4"
+          onClick={() => setOpen(false)}
+        >
           <Image
             src="/logo-agri.png"
             alt="Abrhaley Yideg Logo"
-            width={45}
-            height={45}
-            className="h-10 w-10"
+            width={72}
+            height={72}
+            className="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16"
             priority
           />
+          <div className="min-w-0">
+            <p className="font-serif text-base font-bold leading-tight text-foreground sm:text-lg">
+              {siteConfig.shortName}
+            </p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground sm:text-xs">
+              Agricultural Development
+            </p>
+          </div>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
@@ -65,7 +69,7 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-2 md:flex">
           <div className="flex items-center gap-2 rounded-full border border-border bg-card p-1">
-            {Object.entries(localeNames).map(([localeKey, label]) => (
+            {locales.map((localeKey) => (
               <Link
                 key={localeKey}
                 href={languageHref(localeKey)}
@@ -77,7 +81,7 @@ export function SiteHeader() {
                 )}
                 onClick={() => setOpen(false)}
               >
-                {label}
+                {localeNames[localeKey]}
               </Link>
             ))}
           </div>
@@ -122,7 +126,7 @@ export function SiteHeader() {
               )
             })}
             <div className="mt-3 flex flex-wrap gap-2">
-              {Object.entries(localeNames).map(([localeKey, label]) => (
+              {locales.map((localeKey) => (
                 <Link
                   key={localeKey}
                   href={languageHref(localeKey)}
@@ -134,7 +138,7 @@ export function SiteHeader() {
                       : "text-muted-foreground hover:bg-secondary/80 hover:text-foreground",
                   )}
                 >
-                  {label}
+                  {localeNames[localeKey]}
                 </Link>
               ))}
             </div>
