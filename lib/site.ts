@@ -7,10 +7,15 @@ export const siteConfig = {
   established: "2006 E.C.",
   headOffice: "Addis Ababa, Ethiopia",
   farms: ["Humera, Tigray", "Gambela"],
-  email: "abrhaley@gmail.com",
-  phone: "0911233225",
+  email: "abrhaleyydeg@gmail.com",
+  phone: "+251911233225",
   address: "Gorgorios, Addis Ababa, Ethiopia",
 }
+
+Object.assign(siteConfig, {
+  nameAm: "አብርሃለይ ይደግ የእርሻ ልማት",
+  taglineAm: "ለኢትዮጵያና ለዓለም ዘላቂ ዕድገት እናመርታለን",
+})
 
 export const navLinks = [
   { href: "/", label: "Home", key: "home" },

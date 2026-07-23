@@ -3,6 +3,7 @@
 import type { ComponentProps } from "react"
 import Link from "next/link"
 import { ArrowUpRight, Sprout, MapPin, Mail, Phone } from "lucide-react"
+import { SiTiktok } from "react-icons/si"
 import { navLinks, siteConfig } from "@/lib/site"
 import { localizePath, translations } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -24,16 +25,6 @@ function YouTubeIcon(props: ComponentProps<"svg">) {
   )
 }
 
-function TikTokIcon(props: ComponentProps<"svg">) {
-  return (
-    <svg viewBox="0 0 256 256" aria-hidden="true" {...props}>
-      <path fill="#69C9D0" d="M126.2 67.8c-2.4-0.2-4.7-0.2-6.8-0.2-10.6 0-20.8 3.8-28.8 10.9-8 7.1-12.5 16.6-12.5 27.3 0 11.9 5.4 22.5 14.9 30.1 3 2.4 6.3 4.2 9.9 5.6v-26.9c-1.9-1-3.4-2.3-4.7-3.9-2.9-3.4-4.3-7.4-4.3-11.8 0-8.6 7-15.6 15.6-15.6 1.7 0 3.4 0.3 5 0.9v-24.5Z" />
-      <path fill="#EE1D52" d="M157.9 36.1c-3.8-1.2-7.7-1.9-11.8-1.9-1.1 0-2.1 0.1-3.2 0.2v21.3c3.3 0.1 6.5 0.7 9.5 1.7v20.8c-2.1-0.2-4.2-0.3-6.4-0.3-16.8 0-30.4 13.6-30.4 30.4 0 16.8 13.6 30.4 30.4 30.4 16.8 0 30.4-13.6 30.4-30.4V51.4c0-3.1-0.4-6.1-1.2-9.2Z" />
-      <path fill="#FFFFFF" d="M141.6 65.4c-2.7-0.8-5.6-1.2-8.6-1.2-15.4 0-27.8 12.5-27.8 27.8 0 15.4 12.5 27.8 27.8 27.8 15.4 0 27.8-12.5 27.8-27.8v-8.2c-3.5-1.1-7.1-2-10.9-2.5-1.9-0.3-3.9-0.5-5.9-0.5-4.1 0-8 0.4-11.8 1.2V65.4Z" />
-    </svg>
-  )
-}
-
 function WhatsAppIcon(props: ComponentProps<"svg">) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
@@ -42,40 +33,70 @@ function WhatsAppIcon(props: ComponentProps<"svg">) {
   )
 }
 
+function TelegramIcon(props: ComponentProps<"svg">) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M21.45 3.17a1.5 1.5 0 0 0-1.56-.23L2.37 9.69a1.5 1.5 0 0 0 .08 2.83l4.14 1.31 1.58 5.02a1.5 1.5 0 0 0 2.48.62l2.25-2.28 4.38 3.21a1.5 1.5 0 0 0 2.35-.88l2.3-14.74a1.5 1.5 0 0 0-.49-1.61ZM8.65 13.12l8.7-5.48-6.64 6.4-.27 2.43-1.79-3.35Z" />
+    </svg>
+  )
+}
+
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = translations[locale]
   const socialLinks = [
     {
-      href: "https://www.facebook.com",
+      href: "https://facebook.com/YOUR_PAGE",
       title: t.footer.facebookTitle,
       description: t.footer.facebookDesc,
-      iconWrapperClassName: "bg-[#1877F2] text-white",
-      glowClassName: "from-[#1877F2]/22 via-[#1877F2]/10 to-transparent",
+      iconClassName: "bg-[#1877F2] text-white",
+      brandClassName: "group-hover:border-[#1877F2] group-hover:shadow-[0_0_24px_rgba(24,119,242,0.3)]",
       Icon: FacebookIcon,
+      isExternal: true,
     },
     {
       href: "https://www.youtube.com",
       title: t.footer.youtubeTitle,
       description: t.footer.youtubeDesc,
-      iconWrapperClassName: "bg-[#FF0000] text-white",
-      glowClassName: "from-[#FF0000]/22 via-[#FF0000]/10 to-transparent",
+      iconClassName: "bg-[#FF0000] text-white",
+      brandClassName: "group-hover:border-[#FF0000] group-hover:shadow-[0_0_24px_rgba(255,0,0,0.25)]",
       Icon: YouTubeIcon,
+      isExternal: true,
     },
     {
       href: "https://www.tiktok.com",
       title: t.footer.tiktokTitle,
       description: t.footer.tiktokDesc,
-      iconWrapperClassName: "bg-white text-slate-950",
-      glowClassName: "from-fuchsia-400/20 via-cyan-400/10 to-transparent",
-      Icon: TikTokIcon,
+      iconClassName: "bg-[#000000] text-white",
+      brandClassName: "group-hover:border-cyan-300 group-hover:shadow-[0_0_24px_rgba(105,201,208,0.28)]",
+      Icon: SiTiktok,
+      isExternal: true,
     },
     {
-      href: "https://wa.me/",
+      href: "https://wa.me/251911233225",
       title: t.footer.whatsappTitle,
       description: t.footer.whatsappDesc,
-      iconWrapperClassName: "bg-[#25D366] text-white",
-      glowClassName: "from-[#25D366]/22 via-[#25D366]/10 to-transparent",
+      iconClassName: "bg-[#25D366] text-white",
+      brandClassName: "group-hover:border-[#25D366] group-hover:shadow-[0_0_24px_rgba(37,211,102,0.28)]",
       Icon: WhatsAppIcon,
+      isExternal: true,
+    },
+    {
+      href: "https://t.me/YOUR_USERNAME",
+      title: "Telegram",
+      description: "Join our updates",
+      iconClassName: "bg-[#24A1DE] text-white",
+      brandClassName: "group-hover:border-[#24A1DE] group-hover:shadow-[0_0_24px_rgba(36,161,222,0.28)]",
+      Icon: TelegramIcon,
+      isExternal: true,
+    },
+    {
+      href: `mailto:${siteConfig.email}`,
+      title: "Email us",
+      description: siteConfig.email,
+      iconClassName: "bg-emerald-500 text-white",
+      brandClassName: "group-hover:border-emerald-400 group-hover:shadow-[0_0_24px_rgba(52,211,153,0.28)]",
+      Icon: Mail,
+      isExternal: false,
     },
   ] as const
 
@@ -139,52 +160,39 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </ul>
         </div>
 
-        <div className="md:col-span-4">
-          <div className="mx-auto max-w-4xl text-center">
-            <h3 className="font-serif text-sm font-semibold uppercase tracking-wide text-sidebar-foreground/90">
-              {t.footer.social}
-            </h3>
-            <div className="mt-6 rounded-[32px] border border-sidebar-border/60 bg-sidebar-accent/15 p-3 sm:p-4">
-              <div className="grid gap-4 sm:grid-cols-2">
-                {socialLinks.map(({ href, title, description, iconWrapperClassName, glowClassName, Icon }) => (
-                  <a
-                    key={title}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    aria-label={title}
-                    className="group relative overflow-hidden rounded-[26px] border border-sidebar-border/65 bg-sidebar-accent/45 p-5 text-left transition duration-300 hover:-translate-y-1 hover:border-sidebar-primary/45 hover:bg-sidebar-accent/65"
-                  >
-                    <span
-                      className={cn(
-                        "pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-br opacity-80 blur-2xl transition duration-300 group-hover:opacity-100",
-                        glowClassName,
-                      )}
-                    />
-
-                    <div className="relative flex items-start justify-between gap-4">
-                      <span
-                        className={cn(
-                          "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-lg ring-1 ring-black/5 transition duration-300 group-hover:scale-[1.03]",
-                          iconWrapperClassName,
-                        )}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </span>
-
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-sidebar-border/60 bg-sidebar/20 text-sidebar-foreground/70 transition duration-300 group-hover:border-sidebar-primary/50 group-hover:text-sidebar-primary">
-                        <ArrowUpRight className="h-4 w-4" />
-                      </span>
-                    </div>
-
-                    <div className="relative mt-5">
-                      <p className="font-serif text-xl font-semibold text-sidebar-foreground">{title}</p>
-                      <p className="mt-2 max-w-[30ch] text-sm leading-6 text-sidebar-foreground/70">{description}</p>
-                    </div>
-                  </a>
-                ))}
-              </div>
+        <div className="border-y border-sidebar-border/70 py-8 md:col-span-4">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h3 className="font-serif text-sm font-semibold uppercase tracking-wide text-sidebar-foreground/90">
+                {t.footer.social}
+              </h3>
+              <p className="mt-1 text-sm text-sidebar-foreground/65">Follow our work and stay connected.</p>
             </div>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {socialLinks.map(({ href, title, description, iconClassName, brandClassName, Icon, isExternal }) => (
+              <a
+                key={title}
+                href={href}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                aria-label={title}
+                className={cn(
+                  "group flex min-h-[76px] items-center gap-3 rounded-xl border border-sidebar-border/70 bg-sidebar-accent/20 px-4 py-3.5 text-left backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-emerald-500/50 hover:bg-sidebar-accent/45 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary",
+                  brandClassName,
+                )}
+              >
+                <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg shadow-sm ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105", iconClassName)}>
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span className="min-w-0 flex-1 self-center">
+                  <span className="block truncate text-sm font-semibold leading-5 text-sidebar-foreground">{title}</span>
+                  <span className="mt-0.5 block line-clamp-1 text-xs leading-4 text-sidebar-foreground/65">{description}</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-sidebar-foreground/55 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sidebar-foreground" aria-hidden="true" />
+              </a>
+            ))}
           </div>
         </div>
       </div>

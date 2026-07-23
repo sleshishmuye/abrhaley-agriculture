@@ -49,7 +49,7 @@ export async function renderHomePage(locale: Locale) {
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image
-            src="/images/hero-farm.png"
+            src="/images/Home-background.jpg"
             alt="Aerial view of farmland at golden hour"
             fill
             priority
@@ -152,7 +152,7 @@ export async function renderHomePage(locale: Locale) {
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} categoryLabel="ምርት" />
             ))}
           </div>
         </div>
@@ -273,13 +273,15 @@ export function renderAboutPage(locale: Locale) {
             <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{t.ownerQuote}</p>
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border bg-card">
-            <Image
-              src="/images/hero-farm.png"
-              alt={t.ownerName}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
-            />
+           <Image
+             src="/owner.jpg"
+            alt={t.ownerName}
+            fill
+            priority
+            loading="eager"
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover"
+          />
           </div>
         </div>
       </section>
@@ -360,7 +362,12 @@ export function renderAboutPage(locale: Locale) {
 export async function renderProductsPage(locale: Locale) {
   const t = translations[locale].products
   const products = await getProducts()
-  const categories = Array.from(new Set(products.map((p) => p.category)))
+  const categoryLabels: Record<string, string> = {
+    Oilseeds: locale === "am" ? "የቅባት እህሎች" : "Oilseeds",
+    Fibers: locale === "am" ? "የቃጫ ምርቶች" : "Fibers",
+    Pulses: locale === "am" ? "ጥራጥሬ" : "Pulses",
+    Grains: locale === "am" ? "እህሎች" : "Grains",
+  }
 
   return (
     <>
@@ -376,30 +383,14 @@ export async function renderProductsPage(locale: Locale) {
         {products.length === 0 ? (
           <p className="text-center text-muted-foreground">{t.empty}</p>
         ) : (
-          <div className="flex flex-col gap-14">
-            {categories.map((category) => {
-              const items = products.filter((p) => p.category === category)
-              return (
-                <div key={category}>
-                  <div className="mb-6 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
-                    <div>
-                      <h2 className="font-serif text-2xl font-bold text-foreground">{category}</h2>
-                      <span className="mt-2 block text-sm text-muted-foreground sm:hidden">
-                        {t.itemsSuffix(items.length)}
-                      </span>
-                    </div>
-                    <span className="hidden text-sm text-muted-foreground sm:inline-flex">
-                      {t.itemsSuffix(items.length)}
-                    </span>
-                  </div>
-                  <div className="grid gap-6 sm:grid-cols-2">
-                    {items.map((product) => (
-                      <ProductCard key={product.id} product={product} />
-                    ))}
-                  </div>
-                </div>
-              )
-            })}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                categoryLabel={categoryLabels[product.category] ?? product.category}
+              />
+            ))}
           </div>
         )}
       </section>

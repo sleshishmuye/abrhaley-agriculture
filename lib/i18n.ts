@@ -1,6 +1,7 @@
 export * from "./i18n-config"
+import { amTranslations } from "@/lib/i18n-am"
 
-export const translations = {
+const legacyTranslations = {
   en: {
     nav: {
       home: "Home",
@@ -56,10 +57,11 @@ export const translations = {
           imageUrl: "/images/farmers-field.png",
         },
         {
-          title: "Community training launch",
-          description: "Local farmers began a new training program for higher crop yield and quality.",
-          imageUrl: "/images/maize.png",
-        },
+          title: "Active participation in agricultural expos",
+          description: "Showcasing our premium farm produce, seeds, and lint cotton at the national agricultural trade expo while engaging with key industry partners.",
+          imageUrl: "/images/egsibtion-news.jpg",
+        }
+        
       ],
       certificationsHeading: "Certifications",
       certificationsIntro: "Verified quality standards that support our export and local market reputation.",
@@ -67,12 +69,12 @@ export const translations = {
         {
           title: "Global GAP",
           description: "Certified sustainable agriculture and farm safety practices.",
-          imageUrl: "/images/farmers-field.png",
+          imageUrl: "/images/certificate.jpg",
         },
         {
           title: "ISO 22000",
           description: "Food safety management that protects customers and consumers.",
-          imageUrl: "/images/hero-farm.png",
+          imageUrl: "/images/egsibtion.jpg",
         },
       ],
       ctaHeading: "Partner with us for reliable, quality Ethiopian crops",
@@ -305,4 +307,9 @@ export const translations = {
       admin: "አስተዳደር",
     },
   },
+}
+
+export const translations = {
+  en: legacyTranslations.en,
+  am: amTranslations,
 }

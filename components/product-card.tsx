@@ -1,10 +1,9 @@
 import Image from "next/image"
-import { Badge } from "@/components/ui/badge"
 import type { Product } from "@/app/actions/products"
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, categoryLabel }: { product: Product; categoryLabel: string }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-lg">
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         {product.imageUrl ? (
           <Image
@@ -12,30 +11,21 @@ export function ProductCard({ product }: { product: Product }) {
             alt={product.name}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : null}
-        {product.isExport && (
-          <Badge className="absolute left-3 top-3 bg-accent text-accent-foreground">
-            Export crop
-          </Badge>
-        )}
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-5">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="font-serif text-lg font-semibold text-foreground">
-            {product.name}
-          </h3>
-          {product.nameAm && (
-            <span className="text-sm text-muted-foreground">{product.nameAm}</span>
-          )}
+      <div className="flex flex-1 flex-col p-5">
+        <div className="min-w-0">
+          <h3 className="truncate font-serif text-lg font-semibold text-foreground">{product.name}</h3>
+          {product.nameAm && <p className="mt-0.5 truncate text-sm font-medium text-primary">{product.nameAm}</p>}
         </div>
-        <span className="text-xs font-medium uppercase tracking-wide text-primary">
-          {product.category}
-        </span>
-        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
           {product.shortDescription}
         </p>
+        <span className="mt-4 w-fit rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-secondary-foreground">
+          {categoryLabel}
+        </span>
       </div>
     </article>
   )

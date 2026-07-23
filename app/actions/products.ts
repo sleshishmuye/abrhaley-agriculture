@@ -124,6 +124,18 @@ const fallbackProducts: Product[] = [
   },
 ]
 
+const localizedCropMetadata: Record<string, Pick<Product, "name" | "nameAm" | "category">> = {
+  sesame: { name: "Sesame", nameAm: "ሰሊጥ", category: "Oilseeds" },
+  cotton: { name: "Cotton", nameAm: "ጥጥ", category: "Fibers" },
+  pulses: { name: "Mung Bean", nameAm: "ማሽ", category: "Pulses" },
+  maize: { name: "Maize", nameAm: "በቆሎ", category: "Grains" },
+  sorghum: { name: "Sorghum", nameAm: "ማሽላ", category: "Grains" },
+}
+
+for (const product of fallbackProducts) {
+  Object.assign(product, localizedCropMetadata[product.slug])
+}
+
 // Public read — used by the marketing site.
 export async function getProducts() {
   return fallbackProducts
