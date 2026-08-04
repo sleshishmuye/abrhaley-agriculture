@@ -1,15 +1,109 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+
+/**
+ * Contact form data managed in React state.
+ * Fields mirror the existing form inputs: name, email, company, message.
+ */
+interface ContactFormData {
+  name: string;
+  email: string;
+  company: string;
+  message: string;
+}
+
+/** Initial / reset state for the form. */
+const initialFormData: ContactFormData = {
+  name: "",
+  email: "",
+  company: "",
+  message: "",
+};
 
 export default function ContactPage() {
   // Hydration mismatch እንዳይፈጠር
   const [isMounted, setIsMounted] = useState(false);
 
+  /** Form field values. */
+  const [formData, setFormData] = useState<ContactFormData>(initialFormData);
+  /** True while the POST request is in flight. */
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  /** Update a single field in formData. */
+  const handleChange =
+    (field: keyof ContactFormData) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setFormData((prev) => ({ ...prev, [field]: e.target.value }));
+    };
+
+  /**
+   * Client-side validation.
+   * Returns an error message if validation fails, or null if valid.
+   */
+  const validate = (): string | null => {
+    if (!formData.name.trim()) return "Please enter your name.";
+    if (!formData.email.trim()) return "Please enter your email.";
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email.trim())) {
+      return "Please enter a valid email address.";
+    }
+    if (!formData.message.trim()) return "Please enter your message.";
+    return null;
+  };
+
+  /**
+   * Form submission handler.
+   * 1. Validates the form.
+   * 2. Sends a POST request to /api/contact.
+   * 3. Shows toast notifications for success or failure.
+   * 4. Resets the form on success.
+   */
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const error = validate();
+    if (error) {
+      toast.error(error);
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          company: formData.company,
+          message: formData.message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        toast.error(data.error || "Failed to send message. Please try again.");
+      } else {
+        toast.success("Message sent successfully.");
+        setFormData(initialFormData);
+      }
+    } catch {
+      toast.error(
+        "A network error occurred. Please check your connection and try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <section className="py-12 bg-[#faf9f6]">
@@ -105,7 +199,7 @@ export default function ContactPage() {
               Fill out the form below and our team will get back to you shortly.
             </p>
 
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-gray-700 mb-1">
@@ -114,7 +208,10 @@ export default function ContactPage() {
                   <input
                     type="text"
                     placeholder="Name"
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all"
+                    value={formData.name}
+                    onChange={handleChange("name")}
+                    disabled={isSubmitting}
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all disabled:cursor-not-allowed disabled:opacity-50"
                   />
                 </div>
                 <div>
@@ -124,7 +221,10 @@ export default function ContactPage() {
                   <input
                     type="email"
                     placeholder="Email"
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all"
+                    value={formData.email}
+                    onChange={handleChange("email")}
+                    disabled={isSubmitting}
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all disabled:cursor-not-allowed disabled:opacity-50"
                   />
                 </div>
               </div>
@@ -136,7 +236,10 @@ export default function ContactPage() {
                 <input
                   type="text"
                   placeholder="Company / Organization"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all"
+                  value={formData.company}
+                  onChange={handleChange("company")}
+                  disabled={isSubmitting}
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all disabled:cursor-not-allowed disabled:opacity-50"
                 />
               </div>
 
@@ -147,7 +250,10 @@ export default function ContactPage() {
                 <textarea
                   rows={6}
                   placeholder="Message"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all resize-none"
+                  value={formData.message}
+                  onChange={handleChange("message")}
+                  disabled={isSubmitting}
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all resize-none disabled:cursor-not-allowed disabled:opacity-50"
                 ></textarea>
               </div>
 
@@ -157,9 +263,17 @@ export default function ContactPage() {
                 </p>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-medium text-sm rounded-xl shadow transition-colors flex-shrink-0"
+                  disabled={isSubmitting}
+                  className="px-6 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-medium text-sm rounded-xl shadow transition-colors flex-shrink-0 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Send Inquiry
+                  {isSubmitting ? (
+                    <span className="flex items-center gap-2">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Sending...
+                    </span>
+                  ) : (
+                    "Send Inquiry"
+                  )}
                 </button>
               </div>
             </form>

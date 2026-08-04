@@ -2,7 +2,8 @@
 
 import type { ComponentProps } from "react"
 import Link from "next/link"
-import { ArrowUpRight, Sprout, MapPin, Mail, Phone } from "lucide-react"
+import Image from "next/image" // ✅ Image component እዚህ ጋር ተጨምሯል
+import { ArrowUpRight, MapPin, Mail, Phone } from "lucide-react"
 import { SiTiktok } from "react-icons/si"
 import { navLinks, siteConfig } from "@/lib/site"
 import { localizePath, translations } from "@/lib/i18n"
@@ -105,14 +106,21 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-4 md:px-6">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-              <Sprout className="h-5 w-5" aria-hidden="true" />
-            </span>
+            {/* ✅ አይከኑ በኦሪጅናል Image Logo ተተክቷል */}
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg">
+              <Image
+                src="/images/logo.png" // የሎጎ ፋይልህ መንገድ (path)
+                alt={siteConfig.shortName}
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
             <span className="font-serif text-base font-bold">{siteConfig.shortName}</span>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-sidebar-foreground/75">
             {siteConfig.name}. Established {siteConfig.established}, growing quality
-            crops across Ethiopia — creating jobs, strengthening food security, and
+            crops across Ethiopia, creating jobs, strengthening food security, and
             exporting to the world.
           </p>
           <p className="mt-3 text-sm text-sidebar-foreground/60">{siteConfig.nameAm}</p>
@@ -203,7 +211,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
           <Link href={localizePath(locale, "/admin")} className="hover:text-sidebar-primary">
-            {t.footer.admin}
+            Admin
           </Link>
         </div>
       </div>

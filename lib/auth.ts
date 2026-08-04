@@ -1,19 +1,19 @@
-export const auth = {
-  api: {
-    getSession: async () => null,
-  },
-}
+import { betterAuth } from "better-auth"
+
+export const auth = betterAuth({
   baseURL:
     process.env.BETTER_AUTH_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : process.env.VERCEL_URL
-        ? `https://${process.env.VERCEL_URL}`
-        : process.env.V0_RUNTIME_URL),
+      ? `https://${process.env.VERCEL_URL}`
+      : process.env.V0_RUNTIME_URL),
+
   emailAndPassword: {
     enabled: true,
     autoSignIn: true,
   },
+
   trustedOrigins: [
     ...(process.env.V0_RUNTIME_URL ? [process.env.V0_RUNTIME_URL] : []),
     ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
@@ -21,10 +21,12 @@ export const auth = {
       ? [`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`]
       : []),
   ],
+
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 days
     updateAge: 60 * 60 * 24, // 1 day
   },
+
   ...(process.env.NODE_ENV === "development"
     ? {
         advanced: {

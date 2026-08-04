@@ -9,7 +9,7 @@ export const siteConfig = {
   farms: ["Humera, Tigray", "Gambela"],
   email: "abrhaleyydeg@gmail.com",
   phone: "+251911233225",
-  address: "Gorgorios, Addis Ababa, Ethiopia",
+  address: "Gorgorios KAS Tawor, Addis Ababa, Ethiopia",
 }
 
 Object.assign(siteConfig, {

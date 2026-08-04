@@ -5,21 +5,20 @@ import { localizePath, translations } from "./i18n"
 import { siteConfig } from "@/lib/site"
 import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
+import { AnimatedNumber } from "@/components/animated-number"
+import { ContactForm } from "@/components/contact-form"
 import { getProducts } from "@/app/actions/products"
 import {
   ArrowRight,
   Eye,
+
   Leaf,
   MapPin,
   Target,
   Award,
   HeartHandshake,
-  Sprout,
-  Users,
-  Wheat,
   ShieldCheck,
   MessageSquare,
-  Globe2,
   Mail,
   Phone,
 } from "lucide-react"
@@ -38,10 +37,10 @@ export async function renderHomePage(locale: Locale) {
   const featured = products.filter((p) => p.featured).slice(0, 3)
 
   const stats = [
-    { icon: Users, value: "1,200+", label: t.stats[0] },
-    { icon: Wheat, value: "6", label: t.stats[1] },
-    { icon: Globe2, value: "10+", label: t.stats[2] },
-    { icon: Sprout, value: siteConfig.established, label: t.stats[3] },
+    { value: 1200, suffix: "+", label: t.stats[0] },
+    { value: 6, suffix: "", label: t.stats[1] },
+    { value: 10, suffix: "+", label: t.stats[2] },
+    { value: 2006, suffix: " E.C.", label: t.stats[3] },
   ]
 
   return (
@@ -59,10 +58,6 @@ export async function renderHomePage(locale: Locale) {
         </div>
 
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-24 md:px-6 md:py-32">
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur">
-            <Sprout className="h-3.5 w-3.5" aria-hidden="true" />
-            {t.pill}
-          </span>
           <h1 className="max-w-3xl font-serif text-4xl font-bold leading-tight text-balance text-white md:text-5xl lg:text-6xl">
             {t.heading}
           </h1>
@@ -89,12 +84,11 @@ export async function renderHomePage(locale: Locale) {
 
       <section className="border-b border-border bg-card">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-12 md:grid-cols-4 md:px-6">
-          {stats.map(({ icon: Icon, value, label }) => (
+          {stats.map(({ value, suffix, label }) => (
             <div key={label} className="flex flex-col items-center gap-2 text-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-primary">
-                <Icon className="h-5 w-5" aria-hidden="true" />
+              <span className="font-serif text-2xl font-bold text-foreground">
+                <AnimatedNumber value={value} suffix={suffix} />
               </span>
-              <span className="font-serif text-2xl font-bold text-foreground">{value}</span>
               <span className="text-sm text-muted-foreground">{label}</span>
             </div>
           ))}
@@ -167,7 +161,7 @@ export async function renderHomePage(locale: Locale) {
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {t.newsItems.map((item) => (
                 <div key={item.title} className="overflow-hidden rounded-3xl border border-border bg-secondary/10 shadow-sm">
-                  <div className="relative h-48 w-full">
+                  <div className="relative h-64 w-full">
                     <Image
                       src={item.imageUrl ?? "/images/hero-farm.png"}
                       alt={item.title}
@@ -285,26 +279,6 @@ export function renderAboutPage(locale: Locale) {
           </div>
         </div>
       </section>
-
-      <section className="bg-secondary/40">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-16 md:grid-cols-2 md:px-6">
-          <div className="rounded-2xl border border-border bg-card p-8">
-            <span className="flex h-11 w-11 items-center justify-center rounded-md bg-secondary text-primary">
-              <Target className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <h3 className="mt-4 font-serif text-2xl font-bold text-foreground">{t.missionTitle}</h3>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{t.missionText}</p>
-          </div>
-          <div className="rounded-2xl border border-border bg-card p-8">
-            <span className="flex h-11 w-11 items-center justify-center rounded-md bg-secondary text-primary">
-              <Eye className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <h3 className="mt-4 font-serif text-2xl font-bold text-foreground">{t.visionTitle}</h3>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{t.visionText}</p>
-          </div>
-        </div>
-      </section>
-
       <section className="mx-auto max-w-6xl px-4 py-20 md:px-6">
         <div className="text-center">
           <h2 className="font-serif text-3xl font-bold text-foreground md:text-4xl">{t.valuesHeading}</h2>
@@ -339,7 +313,7 @@ export function renderAboutPage(locale: Locale) {
             {siteConfig.farms.map((farm) => (
               <div key={farm} className="rounded-2xl border border-border bg-card p-6">
                 <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
-                <h3 className="mt-3 font-semibold text-foreground">{t.farmsHeading} — {farm.split(",")[0]}</h3>
+                <h3 className="mt-3 font-semibold text-foreground">{t.farmsHeading} {farm.split(",")[0]}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{farm}</p>
               </div>
             ))}
@@ -484,51 +458,7 @@ export function renderContactPage(locale: Locale) {
               />
             </div>
 
-            <form className="mt-8 space-y-6">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block text-sm font-medium text-foreground">
-                  {t.nameLabel}
-                  <input
-                    type="text"
-                    placeholder={t.nameLabel}
-                    className="mt-2 w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
-                  />
-                </label>
-                <label className="block text-sm font-medium text-foreground">
-                  {t.emailLabel}
-                  <input
-                    type="email"
-                    placeholder={t.emailLabel}
-                    className="mt-2 w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
-                  />
-                </label>
-              </div>
-
-              <label className="block text-sm font-medium text-foreground">
-                {t.companyLabel}
-                <input
-                  type="text"
-                  placeholder={t.companyLabel}
-                  className="mt-2 w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
-                />
-              </label>
-
-              <label className="block text-sm font-medium text-foreground">
-                {t.messageLabel}
-                <textarea
-                  rows={6}
-                  placeholder={t.messageLabel}
-                  className="mt-2 w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
-                />
-              </label>
-
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-muted-foreground">{t.privacy}</p>
-                <Button type="submit" size="lg" className="w-full sm:w-auto">
-                  {t.submit}
-                </Button>
-              </div>
-            </form>
+            <ContactForm locale={locale} />
           </div>
         </div>
       </section>

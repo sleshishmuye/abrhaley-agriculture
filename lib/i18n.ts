@@ -14,7 +14,7 @@ const legacyTranslations = {
       pill: "Ethiopian Agricultural Development",
       heading: "Cultivating growth for Ethiopia and the world",
       description:
-        "Abrhaley Yideg grows premium sesame, cotton, pulses and grains across the fertile lands of Humera and Gambela — creating jobs, strengthening food security, and exporting quality to global markets.",
+        "Abrhaley Yideg grows premium sesame, cotton, pulses and grains across the fertile lands of Humera and Gambela, creating jobs, strengthening food security, and exporting quality to global markets.",
       productsCta: "Explore our crops",
       aboutCta: "About us",
       stats: [
@@ -92,7 +92,7 @@ const legacyTranslations = {
       storyText1:
         "What began as a modest farming venture has grown into one of the region's trusted agricultural producers. We cultivate thousands of hectares across the fertile lowlands of Humera and the rich soils of Gambela.",
       storyText2:
-        "By investing in modern irrigation, mechanization, and skilled local teams, we produce consistent, high-quality harvests of sesame, cotton, pulses, and grains — supplying both Ethiopian markets and international buyers.",
+        "By investing in modern irrigation, mechanization, and skilled local teams, we produce consistent, high-quality harvests of sesame, cotton, pulses, and grains, supplying both Ethiopian markets and international buyers.",
       storyText3:
         "Our growth is measured not only in tonnage, but in the livelihoods we support and the food security we help build for our nation.",
       ownerLabel: "Owner",
@@ -105,7 +105,7 @@ const legacyTranslations = {
         "To produce high-quality agricultural products through sustainable farming, creating employment, advancing food security, and generating foreign exchange for Ethiopia through exports.",
       visionTitle: "Our vision",
       visionText:
-        "To become a leading, innovative agricultural enterprise in East Africa — recognized for quality, sustainability, and the positive impact we bring to communities and markets.",
+        "To become a leading, innovative agricultural enterprise in East Africa, recognized for quality, sustainability, and the positive impact we bring to communities and markets.",
       valuesHeading: "Our core values",
       valuesIntro:
         "The principles that guide every decision, from the field to the market.",
@@ -118,7 +118,7 @@ const legacyTranslations = {
     products: {
       title: "Products",
       summary:
-        "Explore our range of crops — sesame, cotton, mung bean, maize, sorghum, and animal feed — grown across Humera and Gambela for domestic and export markets.",
+        "Explore our range of crops: sesame, cotton, mung bean, maize, sorghum, and animal feed grown across Humera and Gambela for domestic and export markets.",
       empty: "Products are being updated. Please check back soon.",
       itemsSuffix: (count: number) => `${count} ${count === 1 ? "product" : "products"}`,
     },
