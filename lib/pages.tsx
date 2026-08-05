@@ -7,6 +7,7 @@ import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
 import { AnimatedNumber } from "@/components/animated-number"
 import { ContactForm } from "@/components/contact-form"
+import { ImageExpand } from "@/components/image-expand"
 import { getProducts } from "@/app/actions/products"
 import {
   ArrowRight,
@@ -160,15 +161,12 @@ export async function renderHomePage(locale: Locale) {
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.newsSubtitle}</p>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {t.newsItems.map((item) => (
-                <div key={item.title} className="overflow-hidden rounded-3xl border border-border bg-secondary/10 shadow-sm">
-                  <div className="relative h-64 w-full">
-                    <Image
-                      src={item.imageUrl ?? "/images/hero-farm.png"}
-                      alt={item.title}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
+                <div key={item.title} className="rounded-3xl border border-border bg-secondary/10 shadow-sm">
+                  <ImageExpand
+                    src={item.imageUrl ?? "/images/hero-farm.png"}
+                    alt={item.title}
+                    className="h-64 w-full rounded-t-3xl"
+                  />
                   <div className="p-6">
                     <h3 className="font-semibold text-foreground">{item.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
@@ -183,22 +181,19 @@ export async function renderHomePage(locale: Locale) {
             <h2 className="mt-3 font-serif text-3xl font-bold text-foreground md:text-4xl">{t.certificationsHeading}</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.certificationsIntro}</p>
             <div className="mt-8 grid gap-6">
-              {t.certifications.map((cert) => (
-                <div key={cert.title} className="overflow-hidden rounded-3xl border border-border bg-secondary/10 shadow-sm">
-                  <div className="relative h-40 w-full">
-                    <Image
-                      src={cert.imageUrl ?? "/images/farmers-field.png"}
-                      alt={cert.title}
-                      fill
-                      className="object-cover"
+               {t.certifications.map((cert) => (
+                 <div key={cert.title} className="group cursor-pointer rounded-3xl border border-border bg-secondary/10 shadow-sm transition-shadow hover:shadow-md">
+                   <ImageExpand
+                     src={cert.imageUrl ?? "/logo.png"}
+                     alt={cert.title}
+                     className="h-32 w-full rounded-t-3xl sm:h-40 md:h-48"
                     />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-semibold text-foreground">{cert.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{cert.description}</p>
-                  </div>
-                </div>
-              ))}
+                   <div className="p-4 sm:p-6">
+                     <h3 className="font-semibold text-foreground">{cert.title}</h3>
+                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{cert.description}</p>
+                   </div>
+                 </div>
+               ))}
             </div>
           </div>
         </div>

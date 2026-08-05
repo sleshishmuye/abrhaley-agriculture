@@ -6,12 +6,11 @@ export const siteConfig = {
   taglineAm: "ለኢትዮጵያ እና ለዓለም ብልጽግናን እናበቅላለን",
   established: "2006 E.C.",
   headOffice: "Addis Ababa, Ethiopia",
-  farms: ["Humera, Tigray", "Gambela"],
+  farms: ["Humer ", "Gambela"],
   email: "abrhaleyydeg@gmail.com",
   phone: "+251911233225",
-  address: "Gorgorios KAS Tawor, Addis Ababa, Ethiopia",
+  address: "Gorgorios KAS Tawor 6th fs Ababa, Ethiopia",
 }
-
 Object.assign(siteConfig, {
   nameAm: "አብርሃለይ ይደግ የእርሻ ልማት",
   taglineAm: "ለኢትዮጵያና ለዓለም ዘላቂ ዕድገት እናመርታለን",

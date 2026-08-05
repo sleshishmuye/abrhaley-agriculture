@@ -127,7 +127,7 @@ const fallbackProducts: Product[] = [
 const localizedCropMetadata: Record<string, Pick<Product, "name" | "nameAm" | "category">> = {
   sesame: { name: "Sesame", nameAm: "ሰሊጥ", category: "Oilseeds" },
   cotton: { name: "Cotton", nameAm: "ጥጥ", category: "Fibers" },
-  pulses: { name: "Mung Bean", nameAm: "ማሽ", category: "Pulses" },
+  pulses: { name: "Mung Bean", nameAm: "ማሾ", category: "Pulses" },
   maize: { name: "Maize", nameAm: "በቆሎ", category: "Grains" },
   sorghum: { name: "Sorghum", nameAm: "ማሽላ", category: "Grains" },
 }

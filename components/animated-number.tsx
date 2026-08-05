@@ -4,9 +4,9 @@ import { useEffect, useState } from "react"
 
 /**
  * Formats a number with thousands separators.
- * e.g., 1200 → "1,200", 6 → "6", 2006 → "2,006"
+ * e.g., 1200 → "1,200", 6 → "6", 2006 → "2006"
  */
-const formatNumber = (n: number): string => n.toLocaleString("en-US")
+const formatNumber = (n: number): string => n.toString()
 
 interface AnimatedNumberProps {
   value: number
